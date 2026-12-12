@@ -78,7 +78,7 @@ static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_r,      spawn,          {.v = dmenucmd } },
 	{ MODKEY,                       XK_d,      spawn,          {.v = rofi } },
-    { MODKEY|ShiftMask,             XK_d,      spawn,          SHCMD("$HOME/.local/bin/rofi-bookmarks.sh") },
+    { MODKEY,                       XK_s,      spawn,          SHCMD("$HOME/.local/bin/rofi-bookmarks.sh") },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
