@@ -7,7 +7,7 @@ static const unsigned int snap      = 32;       /* snap pixel */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
  const char *fonts[]          = { "JetBrainsMono Nerd Font:size=18" };
-static const char dmenufont[]       = "JetBrainsMono Nerd Font:size=10";
+static const char dmenufont[]       = "JetBrainsMono Nerd Font:size=14";
 static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
@@ -20,7 +20,7 @@ static const char *colors[][3]      = {
 };
 
 /* tagging */
-static const char *tags[] = { "", "2", "3", "4", "5", "6", "7", "8", "9" };
+static const char *tags[] = { "", "2", "", "󰈙", "󰙯", "6", "7", "8", "" };
 
 static const Rule rules[] = {
 	/* xprop(1):
@@ -29,8 +29,9 @@ static const Rule rules[] = {
 	 */
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
-	{ "Firefox",  NULL,       NULL,       1 << 2,       0,           -1 },
+	{ "firefox",  NULL,       NULL,       1 << 2,       0,           -1 },
 	{ "discord",  NULL,       NULL,       1 << 3,       0,           -1 },
+	{ NULL,       NULL,       "wiremix",  1 << 8,       0,           -1 },
 };
 
 /* layout(s) */
@@ -63,6 +64,7 @@ static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
 static const char *rofi[] = {"rofi", "-show", "drun", "-theme", "~/.config/rofi/config.rasi", NULL };
+static const char *wiremixcmd[] = { "alacritty", "-T", "wiremix", "-e", "wiremix", NULL };
 
 
 /* volume and brightness */
@@ -76,7 +78,7 @@ static const char *mutevol[] = { "pactl", "set-sink-mute",   "@DEFAULT_SINK@", "
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ MODKEY,                       XK_r,      spawn,          {.v = dmenucmd } },
+    { MODKEY,                       XK_r,      spawn,          {.v = wiremixcmd } },
 	{ MODKEY,                       XK_d,      spawn,          {.v = rofi } },
     { MODKEY,                       XK_s,      spawn,          SHCMD("$HOME/.local/bin/rofi-bookmarks.sh") },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
