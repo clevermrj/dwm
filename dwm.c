@@ -722,6 +722,7 @@ int
 drawstatusbar(Monitor *m, int bh, char* stext) {
 	int ret, i, w, x, len;
 	short isCode = 0;
+	short underline = 0; /* toggled by ^u^, cleared by ^d^ */
 	char *text;
 	char *p;
 
@@ -774,6 +775,8 @@ drawstatusbar(Monitor *m, int bh, char* stext) {
 			text[i] = '\0';
 			w = TEXTW(text) - lrpad;
 			drw_text(drw, x, 0, w, bh, 0, text, 0);
+			if (underline)
+				drw_rect(drw, x, bh - ulinestroke, w, ulinestroke, 1, 0);
 
 			x += w;
 
@@ -794,6 +797,9 @@ drawstatusbar(Monitor *m, int bh, char* stext) {
 				} else if (text[i] == 'd') {
 					drw->scheme[ColFg] = scheme[SchemeNorm][ColFg];
 					drw->scheme[ColBg] = scheme[SchemeNorm][ColBg];
+					underline = 0;
+				} else if (text[i] == 'u') {
+					underline = !underline;
 				} else if (text[i] == 'r') {
 					int rx = atoi(text + ++i);
 					while (text[++i] != ',');
@@ -818,6 +824,8 @@ drawstatusbar(Monitor *m, int bh, char* stext) {
 	if (!isCode) {
 		w = TEXTW(text) - lrpad;
 		drw_text(drw, x, 0, w, bh, 0, text, 0);
+		if (underline)
+			drw_rect(drw, x, bh - ulinestroke, w, ulinestroke, 1, 0);
 	}
 
 	drw_setscheme(drw, scheme[SchemeNorm]);
